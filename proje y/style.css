@@ -1,0 +1,500 @@
+/* Header Düzeni */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo img {
+  height: 45px;
+  display: block;
+}
+
+/* Menü Linkleri */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #881337; /* Aktif / hover rengi */
+}
+
+/* Ürünler Dropdown Menüsü */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  list-style: none;
+  padding: 10px 0;
+  margin-top: 10px;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  display: none; /* Normalde gizli */
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #555555;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f7f7f7;
+  color: #881337;
+}
+
+/* Hover ile Dropdown'ı Açma */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Header Sağ Sosyal Medya İkonları */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+}
+
+.social-icons a {
+  color: #333333;
+  font-size: 18px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #881337;
+}
+
+/* =========================================
+   1. HERO SLIDER BÖLÜMÜ
+   ========================================= */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+}
+
+.hero-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  max-width: 600px;
+}
+
+.hero-title-cursive {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-subtitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-top: 5px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Slider Butonları */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 45px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.slider-btn:hover {
+  background-color: #ffffff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.slider-btn.prev {
+  left: 25px;
+}
+
+.slider-btn.next {
+  right: 25px;
+}
+
+/* =========================================
+   2. HER MEVSİM TAPTAZE BÖLÜMÜ
+   ========================================= */
+.feature-section {
+  padding: 80px 10%;
+  background-color: #ffffff;
+}
+
+.feature-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.feature-image-wrapper {
+  flex: 1;
+}
+
+.feature-image-wrapper img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-text-wrapper {
+  flex: 1;
+}
+
+.feature-icon {
+  font-size: 22px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+.feature-text-wrapper h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.feature-lead {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2b2b2b;
+  margin-bottom: 14px;
+}
+
+.feature-description {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.65;
+}
+
+/* =========================================
+   3. "SADECE EN İYİYİ ÜRETİYORUZ" BANNER
+   ========================================= */
+.banner-section {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.banner-section h2 {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 2.6rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   4. HAKKIMIZDA BÖLÜMÜ
+   ========================================= */
+.about-section {
+  padding: 80px 10%;
+  background-color: #ffffff;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.about-text-wrapper {
+  flex: 1.1;
+}
+
+.about-text-wrapper h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+.about-text-wrapper p {
+  font-size: 0.95rem;
+  color: #555555;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.about-image-wrapper {
+  flex: 0.9;
+}
+
+.about-image-wrapper img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   5. MOBİL UYUMLULUK (RESPONSIVE)
+   ========================================= */
+@media (max-width: 900px) {
+  .feature-container,
+  .about-container {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .about-container {
+    flex-direction: column-reverse;
+  }
+
+  .hero-slide {
+    padding: 0 30px;
+  }
+
+  .hero-title-cursive {
+    font-size: 2.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.6rem;
+  }
+
+  .banner-section h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Bize Ulaşın Bölümü */
+.iletisim-alani {
+  padding: 72px 24px;
+  background-color: #fafafa;
+  color: #1f2937;
+}
+
+.iletisim-kapsayici {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.iletisim-ust {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 44px;
+}
+
+.iletisim-etiket {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #881337;
+  margin-bottom: 8px;
+}
+
+.iletisim-ust h2 {
+  font-size: 32px;
+  margin: 0 0 10px;
+  color: #111827;
+}
+
+.iletisim-ust p {
+  margin: 0;
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.iletisim-icerik {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.iletisim-bilgi-kartlari {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bilgi-karti,
+.iletisim-formu {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.bilgi-karti h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #111827;
+}
+
+.bilgi-karti p {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.bilgi-karti a {
+  color: #881337;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bilgi-karti span {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.form-grup {
+  margin-bottom: 16px;
+}
+
+.form-grup label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.form-grup input,
+.form-grup textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.form-grup input:focus,
+.form-grup textarea:focus {
+  outline: none;
+  border-color: #881337;
+}
+
+.gonder-butonu {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: #fdf2f8;
+  color: #881337;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gonder-butonu:hover {
+  background-color: #881337;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .iletisim-icerik {
+    grid-template-columns: 1fr;
+  }
+}

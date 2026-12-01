@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Köymen Tarım | Doğal ve Taze Orman Meyveleri</title>
+  
+  <!-- Fontlar & İkonlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333333;
+    }
+
+    /* Header Düzeni */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo a {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dots {
+      display: grid;
+      grid-template-columns: repeat(2, 7px);
+      gap: 4px;
+    }
+
+    .logo-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #881337;
+    }
+
+    .logo-dots span:nth-child(2),
+    .logo-dots span:nth-child(3) {
+      background-color: #22c55e;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #881337;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #166534;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Menü Linkleri */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #881337;
+    }
+
+    /* Ürünler Dropdown Menüsü */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #ffffff;
+      list-style: none;
+      padding: 10px 0;
+      margin-top: 10px;
+      min-width: 220px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
+      display: none;
+      z-index: 50;
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #f7f7f7;
+      color: #881337;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    /* Header Sağ Sosyal Medya İkonları */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-icons a {
+      color: #333333;
+      font-size: 18px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #881337;
+    }
+
+    /* =========================================
+       1. HERO SLIDER BÖLÜMÜ (kova.jpg)
+       ========================================= */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 520px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('kova.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 10%;
+    }
+
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      max-width: 650px;
+    }
+
+    .hero-title-cursive {
+      font-family: 'Caveat', cursive, sans-serif;
+      font-size: 4.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-subtitle {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-top: 5px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s;
+    }
+
+    .slider-btn:hover {
+      background-color: #ffffff;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slider-btn.prev {
+      left: 30px;
+    }
+
+    .slider-btn.next {
+      right: 30px;
+    }
+
+    /* =========================================
+       2. HER MEVSİM TAPTAZE BÖLÜMÜ (kase.jpg)
+       ========================================= */
+    .feature-section {
+      padding: 90px 10%;
+      background-color: #ffffff;
+    }
+
+    .feature-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-image-wrapper {
+      flex: 1;
+    }
+
+    .feature-image-wrapper img {
+      width: 100%;
+      max-width: 520px;
+      height: 380px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    .feature-text-wrapper {
+      flex: 1;
+    }
+
+    .feature-icon {
+      font-size: 26px;
+      color: #2b2b2b;
+      margin-bottom: 14px;
+    }
+
+    .feature-text-wrapper h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .feature-lead {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2b2b2b;
+      margin-bottom: 14px;
+    }
+
+    .feature-description {
+      font-size: 0.95rem;
+      color: #666666;
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       3. "SADECE EN İYİYİ ÜRETİYORUZ" BANNER (kavanozz.jpg)
+       ========================================= */
+    .banner-section {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background-image: url('kavanozz.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .banner-section h2 {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* =========================================
+       4. HAKKIMIZDA BÖLÜMÜ (ahududu.jpg)
+       ========================================= */
+    .about-section {
+      padding: 90px 10%;
+      background-color: #ffffff;
+    }
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-text-wrapper {
+      flex: 1.1;
+    }
+
+    .about-text-wrapper h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 22px;
+    }
+
+    .about-text-wrapper p {
+      font-size: 0.95rem;
+      color: #555555;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .about-image-wrapper {
+      flex: 0.9;
+    }
+
+    .about-image-wrapper img {
+      width: 100%;
+      max-width: 520px;
+      height: 380px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header {
+        padding: 15px 25px;
+      }
+      .feature-container,
+      .about-container {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+      }
+      .about-container {
+        flex-direction: column-reverse;
+      }
+      .hero-slide {
+        padding: 0 30px;
+      }
+      .hero-title-cursive {
+        font-size: 3rem;
+      }
+      .hero-subtitle {
+        font-size: 1.6rem;
+      }
+      .banner-section h2 {
+        font-size: 2rem;
+      }
+    }
+
+    /* =========================================
+   ÜRÜNLER BÖLÜMÜ VE KART TASARIMLARI
+   ========================================= */
+.products-section {
+  padding: 90px 10%;
+  background-color: #fafafa;
+}
+
+.products-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-badge {
+  display: inline-block;
+  background-color: #fce7f3;
+  color: #881337;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 50px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  font-size: 0.95rem;
+  color: #666666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Kategori Filtre Butonları */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.filter-btn {
+  padding: 10px 22px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  border-color: #881337;
+  color: #881337;
+}
+
+.filter-btn.active {
+  background-color: #881337;
+  border-color: #881337;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(136, 19, 55, 0.25);
+}
+
+/* Ürün Grid Yapısı */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 30px;
+}
+
+/* Ürün Kartı */
+.product-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f0f0;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(136, 19, 55, 0.12);
+}
+
+.product-image-box {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background-color: #f3f4f6;
+}
+
+.product-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image-box img {
+  transform: scale(1.08);
+}
+
+/* Kart Üstü Etiketler */
+.product-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 2;
+  letter-spacing: 0.5px;
+}
+
+.tag-fresh {
+  background-color: #166534;
+}
+
+.tag-frozen {
+  background-color: #0284c7;
+}
+
+.tag-puree {
+  background-color: #881337;
+}
+
+/* Kart İçeriği */
+.product-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-category {
+  font-size: 12px;
+  font-weight: 600;
+  color: #166534;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.product-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.product-desc {
+  font-size: 0.88rem;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+/* Gramaj / Paket Bilgisi */
+.product-specs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.spec-pill {
+  font-size: 11px;
+  font-weight: 500;
+  background-color: #f3f4f6;
+  color: #4b5563;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* WhatsApp Sipariş Butonu */
+.product-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background-color: #fdf2f8;
+  color: #881337;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.product-btn:hover {
+  background-color: #881337;
+  color: #ffffff;
+}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">
+        <div class="logo-dots">
+          <span></span><span></span>
+          <span></span><span></span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">köymen tarım</span>
+          <span class="logo-sub">meyve üreticisi</span>
+        </div>
+      </a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Anasayfa</a></li>
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li class="dropdown">
+        <a href="urunler.html">Ürünler <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Dondurulmuş Meyveler</a></li>
+          <li><a href="#">Taze Ahududu</a></li>
+          <li><a href="#">Taze Böğürtlen</a></li>
+          <li><a href="#">Meyve Püreleri</a></li>
+        </ul>
+      </li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="social-icons">
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/905383684320" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:oncel-tarim@hotmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SLIDER -->
+  <section class="hero-slider">
+    <div class="hero-slide">
+      <div class="hero-content">
+        <h1 class="hero-title-cursive">Dalındaki Tazeliğinde</h1>
+        <p class="hero-subtitle">Doğal Meyveler</p>
+      </div>
+    </div>
+    <button class="slider-btn prev" aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-btn next" aria-label="Sonraki"><i class="fa-solid fa-chevron-right"></i></button>
+  </section>
+
+    <!-- ÜRÜNLER BÖLÜMÜ -->
+    <section class="products-section" id="urunler">
+        <div class="products-container">
+        
+        <div class="section-header">
+            <span class="section-badge">Bahçeden Sofranıza</span>
+            <h2>Doğal Ürünlerimiz</h2>
+            <p>En verimli hasat döneminde özenle toplanan, taze ve şoklanmış orman meyvelerimizi keşfedin.</p>
+        </div>
+
+        <!-- Kategori Filtreleri -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="taze">Taze Meyveler</button>
+            <button class="filter-btn" data-filter="dondurulmus">Dondurulmuş (IQF)</button>
+            <button class="filter-btn" data-filter="pure">Meyve Püreleri</button>
+        </div>
+
+        <!-- Ürün Kartları -->
+        <div class="products-grid">
+            
+            <!-- Kart 1: Taze Ahududu -->
+            <div class="product-card" data-category="taze">
+            <div class="product-image-box">
+                <span class="product-tag tag-fresh">Günlük Hasat</span>
+                <img src="https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?auto=format&fit=crop&w=800&q=80" alt="Taze Ahududu">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Taze Meyve</span>
+                <h3 class="product-title">Taze Ahududu</h3>
+                <p class="product-desc">Sabahın ilk ışıklarıyla dalından tek tek toplanan, yüksek aromalı ve iri taneli birinci sınıf ahududu.</p>
+                <div class="product-specs">
+                <span class="spec-pill">125g / 250g Paket</span>
+                <span class="spec-pill">Soğuk Zincir</span>
+                </div>
+                <a href="https://wa.me/905383684320?text=Merhaba,%20Taze%20Ahududu%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="product-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bilgi & Sipariş
+                </a>
+            </div>
+            </div>
+
+            <!-- Kart 2: Taze Böğürtlen -->
+            <div class="product-card" data-category="taze">
+            <div class="product-image-box">
+                <span class="product-tag tag-fresh">Günlük Hasat</span>
+                <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80" alt="Taze Böğürtlen">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Taze Meyve</span>
+                <h3 class="product-title">Taze Böğürtlen</h3>
+                <p class="product-desc">Antioksidan deposu, dolgun yapılı, tatlı ve mayhoş dengesi mükemmel taze bahçe böğürtleni.</p>
+                <div class="product-specs">
+                <span class="spec-pill">125g / 250g Paket</span>
+                <span class="spec-pill">Toptan & Perakende</span>
+                </div>
+                <a href="https://wa.me/905383684320?text=Merhaba,%20Taze%20Böğürtlen%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="product-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bilgi & Sipariş
+                </a>
+            </div>
+            </div>
+
+            <!-- Kart 3: Dondurulmuş Yaban Mersini -->
+            <div class="product-card" data-category="dondurulmus">
+            <div class="product-image-box">
+                <span class="product-tag tag-frozen">IQF Şoklanmış</span>
+                <img src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=800&q=80" alt="Dondurulmuş Yaban Mersini">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Dondurulmuş Meyve</span>
+                <h3 class="product-title">Yaban Mersini (Blueberry)</h3>
+                <p class="product-desc">Hasat sonrası dakikalar içinde IQF teknolojisiyle şoklanarak besin değeri ve formu korunan yaban mersini.</p>
+                <div class="product-specs">
+                <span class="spec-pill">1 kg / 10 kg Koli</span>
+                <span class="spec-pill">-18°C Muhafaza</span>
+                </div>
+                <a href="https://wa.me/905383684320?text=Merhaba,%20Dondurulmuş%20Yaban%20Mersini%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="product-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bilgi & Sipariş
+                </a>
+            </div>
+            </div>
+
+            <!-- Kart 4: Dondurulmuş Orman Meyveleri Karışımı -->
+            <div class="product-card" data-category="dondurulmus">
+            <div class="product-image-box">
+                <span class="product-tag tag-frozen">IQF Şoklanmış</span>
+                <img src="https://images.unsplash.com/photo-1563746098251-d35aef196e83?auto=format&fit=crop&w=800&q=80" alt="Orman Meyveleri Mix">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Dondurulmuş Meyve</span>
+                <h3 class="product-title">Orman Meyveleri Mix</h3>
+                <p class="product-desc">Ahududu, böğürtlen, yaban mersini ve frenk üzümünden oluşan, pastacılık ve smoothie için ideal özel karışım.</p>
+                <div class="product-specs">
+                <span class="spec-pill">1 kg / 2.5 kg / 10 kg</span>
+                <span class="spec-pill">Katkısız & Doğal</span>
+                </div>
+                <a href="https://wa.me/905383684320?text=Merhaba,%20Orman%20Meyveleri%20Mix%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="product-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bilgi & Sipariş
+                </a>
+            </div>
+            </div>
+
+            <!-- Kart 5: Taze Çilek -->
+            <div class="product-card" data-category="taze">
+            <div class="product-image-box">
+                <span class="product-tag tag-fresh">Günlük Hasat</span>
+                <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80" alt="Taze Çilek">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Taze Meyve</span>
+                <h3 class="product-title">Taze Bahçe Çileği</h3>
+                <p class="product-desc">Yoğun kokulu, parlak kırmızı rengi ve doğal şeker oranıyla öne çıkan günlük hasat sofralık çilek.</p>
+                <div class="product-specs">
+                <span class="spec-pill">500g / 1 kg Kase</span>
+                <span class="spec-pill">İyi Tarım</span>
+                </div>
+                <a href="https://wa.me/905383684320?text=Merhaba,%20Taze%20Çilek%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="product-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bilgi & Sipariş
+                </a>
+            </div>
+            </div>
+
+            <!-- Kart 6: Ahududu & Böğürtlen Püresi -->
+            <div class="product-card" data-category="pure">
+            <div class="product-image-box">
+                <span class="product-tag tag-puree">%100 Meyve</span>
+                <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80" alt="Meyve Püresi">
+            </div>
+            <div class="product-info">
+                <span class="product-category">Meyve Püresi</span>
+                <h3 class="product-title">Doğal Ahududu Püresi</h3>
+                <p class="product-desc">İlave şeker veya koruyucu içermeyen, çekirdeklerinden arındırılmış, pastane ve HORECA kullanımına uygun püre.</p>
+                <div class="product-specs">
+                <span class="spec-pill">1 kg / 5 kg Kova</span>
+                <span class="spec-pill">Şeker İlavesiz</span>
+                </div>
+                <a href="https://wa.me/905383684320?text=Merhaba,%20Doğal%20Ahududu%20Püresi%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="product-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bilgi & Sipariş
+                </a>
+            </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Aktif buton sınıfını güncelle
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const filterValue = button.getAttribute('data-filter');
+
+            productCards.forEach(card => {
+            if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+            });
+        });
+        });
+    </script>
+    <section id="iletisim" class="iletisim-alani">
+      <div class="iletisim-kapsayici">
+        <div class="iletisim-ust">
+          <span class="iletisim-etiket">İLETİŞİM</span>
+          <h2>Bize Ulaşın</h2>
+          <p>Taze hasat meyvelerimiz, meyve pürelerimiz ve toplu siparişler için bizimle iletişime geçebilirsiniz.</p>
+        </div>
+
+        <div class="iletisim-icerik">
+          <div class="iletisim-bilgi-kartlari">
+            <div class="bilgi-karti">
+              <h3>Telefon &amp; WhatsApp</h3>
+              <p><a href="tel:+905000000000">+90 (500) 000 00 00</a></p>
+            </div>
+
+            <div class="bilgi-karti">
+              <h3>E-posta</h3>
+              <p><a href="mailto:iletisim@koymentarim.com">iletisim@koymentarim.com</a></p>
+            </div>
+
+            <div class="bilgi-karti">
+              <h3>Adres &amp; Çalışma Saatleri</h3>
+              <p>Örnek Mahallesi, Tarım Caddesi No: 12, Türkiye</p>
+              <span>Pzt – Cmt: 08:30 – 18:30</span>
+            </div>
+          </div>
+
+          <form class="iletisim-formu" action="#" method="post">
+            <div class="form-grup">
+              <label for="ad-soyad">Ad Soyad</label>
+              <input type="text" id="ad-soyad" name="ad-soyad" placeholder="Adınız ve soyadınız" required>
+            </div>
+
+            <div class="form-grup">
+              <label for="eposta">E-posta veya Telefon</label>
+              <input type="text" id="eposta" name="eposta" placeholder="ornek@mail.com veya 05xx..." required>
+            </div>
+
+            <div class="form-grup">
+              <label for="mesaj">Mesajınız</label>
+              <textarea id="mesaj" name="mesaj" rows="4" placeholder="Sipariş veya bilgi talebinizi yazın..." required></textarea>
+            </div>
+
+            <button type="submit" class="gonder-butonu">Mesaj Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+</body>
+</html>

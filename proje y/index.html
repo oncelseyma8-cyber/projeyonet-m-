@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Köymen Tarım | Doğal ve Taze Orman Meyveleri</title>
+  
+  <!-- Fontlar & İkonlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333333;
+    }
+
+    /* Header Düzeni */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo a {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dots {
+      display: grid;
+      grid-template-columns: repeat(2, 7px);
+      gap: 4px;
+    }
+
+    .logo-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #881337;
+    }
+
+    .logo-dots span:nth-child(2),
+    .logo-dots span:nth-child(3) {
+      background-color: #22c55e;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #881337;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #166534;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Menü Linkleri */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #881337;
+    }
+
+    /* Ürünler Dropdown Menüsü */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #ffffff;
+      list-style: none;
+      padding: 10px 0;
+      margin-top: 10px;
+      min-width: 220px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      border-radius: 6px;
+      display: none;
+      z-index: 50;
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .dropdown-menu li a:hover {
+      background-color: #f7f7f7;
+      color: #881337;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    /* Header Sağ Sosyal Medya İkonları */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-icons a {
+      color: #333333;
+      font-size: 18px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #881337;
+    }
+
+    /* =========================================
+       1. HERO SLIDER BÖLÜMÜ (kova.jpg)
+       ========================================= */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 520px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('kova.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 10%;
+    }
+
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      max-width: 650px;
+    }
+
+    .hero-title-cursive {
+      font-family: 'Caveat', cursive, sans-serif;
+      font-size: 4.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-subtitle {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-top: 5px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s;
+    }
+
+    .slider-btn:hover {
+      background-color: #ffffff;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slider-btn.prev {
+      left: 30px;
+    }
+
+    .slider-btn.next {
+      right: 30px;
+    }
+
+    /* =========================================
+       2. HER MEVSİM TAPTAZE BÖLÜMÜ (kase.jpg)
+       ========================================= */
+    .feature-section {
+      padding: 90px 10%;
+      background-color: #ffffff;
+    }
+
+    .feature-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-image-wrapper {
+      flex: 1;
+    }
+
+    .feature-image-wrapper img {
+      width: 100%;
+      max-width: 520px;
+      height: 380px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    .feature-text-wrapper {
+      flex: 1;
+    }
+
+    .feature-icon {
+      font-size: 26px;
+      color: #2b2b2b;
+      margin-bottom: 14px;
+    }
+
+    .feature-text-wrapper h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .feature-lead {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2b2b2b;
+      margin-bottom: 14px;
+    }
+
+    .feature-description {
+      font-size: 0.95rem;
+      color: #666666;
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       3. "SADECE EN İYİYİ ÜRETİYORUZ" BANNER (kavanozz.jpg)
+       ========================================= */
+    .banner-section {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background-image: url('kavanozz.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .banner-section h2 {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* =========================================
+       4. HAKKIMIZDA BÖLÜMÜ (ahududu.jpg)
+       ========================================= */
+    .about-section {
+      padding: 90px 10%;
+      background-color: #ffffff;
+    }
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-text-wrapper {
+      flex: 1.1;
+    }
+
+    .about-text-wrapper h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 22px;
+    }
+
+    .about-text-wrapper p {
+      font-size: 0.95rem;
+      color: #555555;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .about-image-wrapper {
+      flex: 0.9;
+    }
+
+    .about-image-wrapper img {
+      width: 100%;
+      max-width: 520px;
+      height: 380px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header {
+        padding: 15px 25px;
+      }
+      .feature-container,
+      .about-container {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+      }
+      .about-container {
+        flex-direction: column-reverse;
+      }
+      .hero-slide {
+        padding: 0 30px;
+      }
+      .hero-title-cursive {
+        font-size: 3rem;
+      }
+      .hero-subtitle {
+        font-size: 1.6rem;
+      }
+      .banner-section h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">
+        <div class="logo-dots">
+          <span></span><span></span>
+          <span></span><span></span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">köymen tarım</span>
+          <span class="logo-sub">meyve üreticisi</span>
+        </div>
+      </a>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Anasayfa</a></li>
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li class="dropdown">
+        <a href="urunler.html">Ürünler <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Dondurulmuş Meyveler</a></li>
+          <li><a href="#">Taze Ahududu</a></li>
+          <li><a href="#">Taze Böğürtlen</a></li>
+          <li><a href="#">Meyve Püreleri</a></li>
+        </ul>
+      </li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="social-icons">
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/905383684320" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:oncel-tarim@hotmail.com" aria-label="E-posta"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SLIDER -->
+  <section class="hero-slider">
+    <div class="hero-slide">
+      <div class="hero-content">
+        <h1 class="hero-title-cursive">Dalındaki Tazeliğinde</h1>
+        <p class="hero-subtitle">Doğal Meyveler</p>
+      </div>
+    </div>
+    <button class="slider-btn prev" aria-label="Önceki"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-btn next" aria-label="Sonraki"><i class="fa-solid fa-chevron-right"></i></button>
+  </section>
+
+  <!-- 2. HER MEVSİM TAPTAZE ALANI -->
+  <section class="feature-section">
+    <div class="feature-container">
+      <div class="feature-image-wrapper">
+        <img src="kase.jpg" alt="Sepette Taze Orman Meyveleri">
+      </div>
+      <div class="feature-text-wrapper">
+        <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+        <h2>Her Mevsim<br>Taptaze</h2>
+        <p class="feature-lead">Doğanın en saf lezzetlerini sofranıza taşımak bizim tutkumuz!</p>
+        <p class="feature-description">
+          Bahçelerimizde özenle yetiştirip en olgun ve en lezzetli anında topladığımız ahududu ve böğürtlenlerimiz; hasat edildikten hemen sonra titizlikle ayıklanır ve dalından koptuğu günkü tazeliğiyle sofralarınıza sunulur.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ARA BANNER -->
+  <section class="banner-section">
+    <h2>Sadece en iyiyi üretiyoruz.</h2>
+  </section>
+
+  <!-- 4. HAKKIMIZDA ALANI -->
+  <section class="about-section" id="hakkimizda">
+    <div class="about-container">
+      <div class="about-text-wrapper">
+        <h2>Hakkımızda</h2>
+        <p>
+          <strong>Köymen Tarım</strong> olarak, bereketli topraklarımızda başladığımız tarımsal serüvenimizi en kaliteli orman meyvelerini yetiştirme vizyonuyla sürdürüyoruz. Bölgesel üretimin gücüne inanarak ahududu ve böğürtlen ağırlıklı üretimimizle sektörde güvenilir bir marka haline geldik.
+        </p>
+        <p>
+          Tüketicilerimize ve iş ortaklarımıza en taze, doğal ve ilaçsız meyve deneyimini sunmak için hijyenik toplama, soğuk zincir koruma ve doğrudan teslimat adımlarının tamamını titizlikle yönetiyoruz.
+        </p>
+      </div>
+      <div class="about-image-wrapper">
+        <img src="ahududu.jpg" alt="Köymen Tarım Hasat">
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
